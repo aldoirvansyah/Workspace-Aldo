@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Web</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #1a1a1a;
+      margin: 0;
+    }
+    .calculator {
+      background-color: #333;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+      width: 300px;
+    }
+    #display {
+      width: 100%;
+      height: 60px;
+      background-color: #e5e5e5;
+      font-size: 2em;
+      text-align: right;
+      padding: 10px;
+      box-sizing: border-box;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 5px;
+      color: #333;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      padding: 15px;
+      font-size: 1.2em;
+      background-color: #555;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #777;
+    }
+    .operator {
+      background-color: #ff9f0a;
+    }
+    .operator:hover {
+      background-color: #ffb74d;
+    }
+    .clear {
+      background-color: #ff3b30;
+      grid-column: span 2;
+    }
+    .equal {
+      background-color: #34c759;
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <input type="text" id="display" disabled value="0">
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="operator" onclick="pilihOperasi('/')">÷</button>
+      <button class="operator" onclick="pilihOperasi('*')">×</button>
+      
+      <button onclick="tambahAngka('7')">7</button>
+      <button onclick="tambahAngka('8')">8</button>
+      <button onclick="tambahAngka('9')">9</button>
+      <button class="operator" onclick="pilihOperasi('-')">-</button>
+      
+      <button onclick="tambahAngka('4')">4</button>
+      <button onclick="tambahAngka('5')">5</button>
+      <button onclick="tambahAngka('6')">6</button>
+      <button class="operator" onclick="pilihOperasi('+')">+</button>
+      
+      <button onclick="tambahAngka('1')">1</button>
+      <button onclick="tambahAngka('2')">2</button>
+      <button onclick="tambahAngka('3')">3</button>
+      <button class="equal" onclick="hitungHasil()">=</button>
+      
+      <button style="grid-column: span 3;" onclick="tambahAngka('0')">0</button>
+      <button onclick="tambahAngka('.')">.</button>
+    </div>
+  </div>
+
+  <script>
+    // Variabel Global (State)
+    let angkaSaatIni = '';
+    let angkaSebelumnya = '';
+    let operatorPilihan = undefined;
+
+    // Function dengan parameter (Tanpa return value)
+    function tambahAngka(angka) {
+      if (angka === '.' && angkaSaatIni.includes('.')) return; // Mencegah titik ganda
+      angkaSaatIni = angkaSaatIni.toString() + angka.toString();
+      updateLayar();
+    }
+
+    // Function dengan parameter 
+    function pilihOperasi(operator) {
+      if (angkaSaatIni === '') return;
+      if (angkaSebelumnya !== '') {
+        hitungHasil();
+      }
+      operatorPilihan = operator;
+      angkaSebelumnya = angkaSaatIni;
+      angkaSaatIni = '';
+    }
+
+   
+    function hitungHasil() {
+      let hasil;
+      const nilaiSebelumnya = parseFloat(angkaSebelumnya);
+      const nilaiSaatIni = parseFloat(angkaSaatIni);
+
+      if (isNaN(nilaiSebelumnya) || isNaN(nilaiSaatIni)) return;
+
+      switch (operatorPilihan) {
+        case '+':
+          hasil = nilaiSebelumnya + nilaiSaatIni;
+          break;
+        case '-':
+          hasil = nilaiSebelumnya - nilaiSaatIni;
+          break;
+        case '*':
+          hasil = nilaiSebelumnya * nilaiSaatIni;
+          break;
+        case '/':
+          if (nilaiSaatIni === 0) {
+            alert("Tidak bisa dibagi dengan nol!");
+            clearDisplay();
+            return;
+          }
+          hasil = nilaiSebelumnya / nilaiSaatIni;
+          break;
+        default:
+          return; 
+      }
+
+      angkaSaatIni = hasil;
+      operatorPilihan = undefined;
+      angkaSebelumnya = '';
+      updateLayar();
+    }
+
+    // Function tanpa parameter
+    function clearDisplay() {
+      angkaSaatIni = '';
+      angkaSebelumnya = '';
+      operatorPilihan = undefined;
+      updateLayar();
+    }
+
+    // Function perantara 
+    function updateLayar() {
+      const layar = document.getElementById('display');
+      layar.value = angkaSaatIni === '' ? '0' : angkaSaatIni;
+    }
+  </script>
+
+</body>
+</html>
